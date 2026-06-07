@@ -1,0 +1,15 @@
+# Source document is intentionally excluded from the public repository.
+/《通用规范汉字笔顺规范》.pdf
+
+# Temporary browser and extraction verification folders.
+/.tmp-*/
+/03_delivery/_verify_extract/
+
+# Dependency and system noise.
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Logs and transient files.
+*.log
+*.tmp

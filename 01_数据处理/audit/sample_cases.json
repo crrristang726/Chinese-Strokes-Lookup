@@ -1,0 +1,340 @@
+{
+  "metadata": {
+    "phase": "Phase 3 - data validation",
+    "script_version": "phase3-validate-v1",
+    "generated_at": "2026-06-03T18:45:35.272Z",
+    "source_file": "《通用规范汉字笔顺规范》.pdf",
+    "knowledge_base": {
+      "min": "01_数据处理/output/strokes.min.json",
+      "audit": "01_数据处理/output/strokes.audit.json",
+      "metadata": "01_数据处理/output/metadata.json"
+    },
+    "unknown_han_sample": "𠀀 (U+20000)"
+  },
+  "fixed_cases": [
+    {
+      "id": "name_example",
+      "description": "PRD core sample.",
+      "input": "唐乐扬",
+      "expected_sorted": [
+        {
+          "char": "唐",
+          "strokes": 10,
+          "status": "found",
+          "original_index": 0
+        },
+        {
+          "char": "扬",
+          "strokes": 6,
+          "status": "found",
+          "original_index": 2
+        },
+        {
+          "char": "乐",
+          "strokes": 5,
+          "status": "found",
+          "original_index": 1
+        }
+      ],
+      "ignored": []
+    },
+    {
+      "id": "simple_low_strokes",
+      "description": "Low stroke count with tie stability.",
+      "input": "一二三十",
+      "expected_sorted": [
+        {
+          "char": "三",
+          "strokes": 3,
+          "status": "found",
+          "original_index": 2
+        },
+        {
+          "char": "二",
+          "strokes": 2,
+          "status": "found",
+          "original_index": 1
+        },
+        {
+          "char": "十",
+          "strokes": 2,
+          "status": "found",
+          "original_index": 3
+        },
+        {
+          "char": "一",
+          "strokes": 1,
+          "status": "found",
+          "original_index": 0
+        }
+      ],
+      "ignored": []
+    },
+    {
+      "id": "complex_uncollected",
+      "description": "Complex characters not present in the current standard table.",
+      "input": "龘麤鬱",
+      "expected_sorted": [
+        {
+          "char": "龘",
+          "strokes": null,
+          "status": "missing",
+          "original_index": 0
+        },
+        {
+          "char": "麤",
+          "strokes": null,
+          "status": "missing",
+          "original_index": 1
+        },
+        {
+          "char": "鬱",
+          "strokes": null,
+          "status": "missing",
+          "original_index": 2
+        }
+      ],
+      "ignored": []
+    },
+    {
+      "id": "product_phrase",
+      "description": "Product phrase sample.",
+      "input": "中文笔画检索",
+      "expected_sorted": [
+        {
+          "char": "检",
+          "strokes": 11,
+          "status": "found",
+          "original_index": 4
+        },
+        {
+          "char": "笔",
+          "strokes": 10,
+          "status": "found",
+          "original_index": 2
+        },
+        {
+          "char": "索",
+          "strokes": 10,
+          "status": "found",
+          "original_index": 5
+        },
+        {
+          "char": "画",
+          "strokes": 8,
+          "status": "found",
+          "original_index": 3
+        },
+        {
+          "char": "中",
+          "strokes": 4,
+          "status": "found",
+          "original_index": 0
+        },
+        {
+          "char": "文",
+          "strokes": 4,
+          "status": "found",
+          "original_index": 1
+        }
+      ],
+      "ignored": []
+    },
+    {
+      "id": "duplicates",
+      "description": "Duplicate characters are retained.",
+      "input": "乐乐唐",
+      "expected_sorted": [
+        {
+          "char": "唐",
+          "strokes": 10,
+          "status": "found",
+          "original_index": 2
+        },
+        {
+          "char": "乐",
+          "strokes": 5,
+          "status": "found",
+          "original_index": 0
+        },
+        {
+          "char": "乐",
+          "strokes": 5,
+          "status": "found",
+          "original_index": 1
+        }
+      ],
+      "ignored": []
+    },
+    {
+      "id": "mixed_non_han",
+      "description": "Non-Han characters are ignored.",
+      "input": "A唐，乐🙂",
+      "expected_sorted": [
+        {
+          "char": "唐",
+          "strokes": 10,
+          "status": "found",
+          "original_index": 1
+        },
+        {
+          "char": "乐",
+          "strokes": 5,
+          "status": "found",
+          "original_index": 3
+        }
+      ],
+      "ignored": [
+        {
+          "char": "A",
+          "index": 0
+        },
+        {
+          "char": "，",
+          "index": 2
+        },
+        {
+          "char": "🙂",
+          "index": 4
+        }
+      ]
+    },
+    {
+      "id": "known_plus_unknown_han",
+      "description": "Unknown Han character is retained as missing and placed after found results.",
+      "input": "𠀀唐",
+      "expected_sorted": [
+        {
+          "char": "唐",
+          "strokes": 10,
+          "status": "found",
+          "original_index": 1
+        },
+        {
+          "char": "𠀀",
+          "strokes": null,
+          "status": "missing",
+          "original_index": 0
+        }
+      ],
+      "ignored": []
+    }
+  ],
+  "sampled_records": {
+    "low": [
+      {
+        "char": "一",
+        "strokes": 1,
+        "stroke_order": "1",
+        "table_seq": "0001",
+        "ucs": "04E00",
+        "source_page": 9,
+        "confidence": "high"
+      },
+      {
+        "char": "石",
+        "strokes": 5,
+        "stroke_order": "13251",
+        "table_seq": "0216",
+        "ucs": "077F3",
+        "source_page": 19,
+        "confidence": "high"
+      },
+      {
+        "char": "讱",
+        "strokes": 5,
+        "stroke_order": "45534",
+        "table_seq": "6521",
+        "ucs": "08BB1",
+        "source_page": 24,
+        "confidence": "high"
+      }
+    ],
+    "medium": [
+      {
+        "char": "邦",
+        "strokes": 6,
+        "stroke_order": "111352",
+        "table_seq": "0348",
+        "ucs": "090A6",
+        "source_page": 25,
+        "confidence": "high"
+      },
+      {
+        "char": "侬",
+        "strokes": 8,
+        "stroke_order": "32453534",
+        "table_seq": "3966",
+        "ucs": "04FAC",
+        "source_page": 92,
+        "confidence": "high"
+      },
+      {
+        "char": "𬴊",
+        "strokes": 15,
+        "stroke_order": "551431234354152",
+        "table_seq": "7831",
+        "ucs": "2CD0A",
+        "source_page": 485,
+        "confidence": "high"
+      }
+    ],
+    "high": [
+      {
+        "char": "撼",
+        "strokes": 16,
+        "stroke_order": "1211312515344544",
+        "table_seq": "3315",
+        "ucs": "064BC",
+        "source_page": 487,
+        "confidence": "high"
+      },
+      {
+        "char": "蟊",
+        "strokes": 17,
+        "stroke_order": "54523251214251214",
+        "table_seq": "6307",
+        "ucs": "087CA",
+        "source_page": 540,
+        "confidence": "high"
+      },
+      {
+        "char": "蠼",
+        "strokes": 26,
+        "stroke_order": "25121425111251113241112154",
+        "table_seq": "8105",
+        "ucs": "0883C",
+        "source_page": 580,
+        "confidence": "high"
+      }
+    ]
+  },
+  "review_records": [
+    {
+      "char": "㧐",
+      "raw_pdf_char": "",
+      "strokes": 7,
+      "stroke_order": "1215454",
+      "table_seq": "3658",
+      "ucs": "039D0",
+      "source_page": 43,
+      "warnings": [
+        "char_from_ucs_fallback",
+        "raw_char_not_han_U+0E82A"
+      ]
+    },
+    {
+      "char": "栲",
+      "raw_pdf_char": "",
+      "strokes": 10,
+      "stroke_order": "1234121315",
+      "table_seq": "4447",
+      "ucs": "06832",
+      "source_page": 193,
+      "warnings": [
+        "char_from_ucs_fallback",
+        "missing_pdf_char_item"
+      ]
+    }
+  ]
+}

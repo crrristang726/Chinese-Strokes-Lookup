@@ -1,0 +1,98 @@
+{
+  "phase": "Phase 2 - data normalization and knowledge base generation",
+  "script_version": "phase2-normalize-v1",
+  "generated_at": "2026-06-03T18:40:24.692Z",
+  "source": {
+    "file_name": "《通用规范汉字笔顺规范》.pdf",
+    "file_path": "C:\\Users\\CrrrisTang\\Desktop\\中文笔画检索\\《通用规范汉字笔顺规范》.pdf",
+    "file_size_bytes": 51412684,
+    "file_modified_at": "2026-05-29T18:23:13.294Z",
+    "rule": "Only the local PDF is used as the source of truth."
+  },
+  "upstream": {
+    "extraction_script_version": "phase1-coordinate-extract-v1",
+    "extraction_generated_at": "2026-06-03T18:21:13.771Z",
+    "pdfjs_entry": "C:\\Users\\CrrrisTang\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\node_modules\\pdfjs-dist\\legacy\\build\\pdf.mjs",
+    "page_range": {
+      "start": 1,
+      "end": 581
+    }
+  },
+  "counts": {
+    "records": 8105,
+    "unique_chars": 8105,
+    "unique_ucs": 8105,
+    "unique_table_seq": 8105,
+    "confidence": {
+      "high": 8103,
+      "review": 2
+    },
+    "by_stroke_count": {
+      "1": 2,
+      "2": 21,
+      "3": 60,
+      "4": 140,
+      "5": 207,
+      "6": 369,
+      "7": 612,
+      "8": 777,
+      "9": 899,
+      "10": 872,
+      "11": 862,
+      "12": 801,
+      "13": 664,
+      "14": 496,
+      "15": 388,
+      "16": 327,
+      "17": 228,
+      "18": 121,
+      "19": 95,
+      "20": 66,
+      "21": 38,
+      "22": 26,
+      "23": 15,
+      "24": 8,
+      "25": 8,
+      "26": 1,
+      "30": 1,
+      "36": 1
+    },
+    "validation_errors": 0,
+    "review_records": 2
+  },
+  "output_files": {
+    "audit": "01_数据处理/output/strokes.audit.json",
+    "min": "01_数据处理/output/strokes.min.json",
+    "metadata": "01_数据处理/output/metadata.json",
+    "anomalies": "01_数据处理/audit/anomalies.md"
+  },
+  "review_records": [
+    {
+      "char": "㧐",
+      "raw_pdf_char": "",
+      "strokes": 7,
+      "table_seq": "3658",
+      "ucs": "039D0",
+      "source_page": 43,
+      "confidence": "review",
+      "warnings": [
+        "char_from_ucs_fallback",
+        "raw_char_not_han_U+0E82A"
+      ]
+    },
+    {
+      "char": "栲",
+      "raw_pdf_char": "",
+      "strokes": 10,
+      "table_seq": "4447",
+      "ucs": "06832",
+      "source_page": 193,
+      "confidence": "review",
+      "warnings": [
+        "char_from_ucs_fallback",
+        "missing_pdf_char_item"
+      ]
+    }
+  ],
+  "phase_boundary": "This phase creates the normalized local knowledge base. Manual sample validation belongs to Phase 3."
+}

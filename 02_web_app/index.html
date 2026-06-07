@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>中文字笔画检索工具</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div>
+          <h1>中文字笔画检索工具</h1>
+          <p class="source-line" id="sourceLine">正在读取本地知识库</p>
+        </div>
+        <div class="status-stack" aria-label="数据版本">
+          <span id="countBadge">0 字</span>
+          <span id="reviewBadge">0 条复核</span>
+        </div>
+      </header>
+
+      <section class="input-section" aria-labelledby="inputTitle">
+        <div class="section-head">
+          <h2 id="inputTitle">输入字符</h2>
+          <div class="actions">
+            <label class="switch">
+              <input type="checkbox" id="dedupeToggle" />
+              <span>去重显示</span>
+            </label>
+            <button type="button" id="copyButton" disabled>复制结果</button>
+            <button type="button" id="clearButton">清空</button>
+          </div>
+        </div>
+        <textarea
+          id="queryInput"
+          rows="5"
+          spellcheck="false"
+          autocomplete="off"
+          placeholder="输入或粘贴中文字符，例如：你好吗？"
+        ></textarea>
+      </section>
+
+      <section class="summary-grid" aria-label="查询统计">
+        <div class="summary-item">
+          <span class="summary-label">中文字符</span>
+          <strong id="hanCount">0</strong>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">已命中</span>
+          <strong id="foundCount">0</strong>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">未收录</span>
+          <strong id="missingCount">0</strong>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">已忽略</span>
+          <strong id="ignoredCount">0</strong>
+        </div>
+      </section>
+
+      <section class="field-section" aria-labelledby="fieldTitle">
+        <div class="section-head">
+          <h2 id="fieldTitle">字段总笔画</h2>
+          <p id="fieldHint">连续中文字符会合并为一个字段，并按总笔画从低到高排列。</p>
+        </div>
+        <div class="field-list" id="fieldTotals">
+          <div class="field-empty">请输入中文字段。</div>
+        </div>
+      </section>
+
+      <section class="result-section" aria-labelledby="resultTitle">
+        <div class="section-head">
+          <h2 id="resultTitle">排序结果</h2>
+          <p id="resultHint">已命中字按笔画数从低到高排列；未收录字在末尾。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">排序</th>
+                <th scope="col">字符</th>
+                <th scope="col">笔画数</th>
+                <th scope="col">状态</th>
+                <th scope="col">原位置</th>
+              </tr>
+            </thead>
+            <tbody id="resultBody">
+              <tr class="empty-row">
+                <td colspan="5">请输入中文字符。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="details-grid" aria-label="辅助信息">
+        <div>
+          <h2>未收录字符</h2>
+          <p id="missingList" class="detail-text">无</p>
+        </div>
+        <div>
+          <h2>被忽略字符</h2>
+          <p id="ignoredList" class="detail-text">无</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="./data/strokes-data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
