@@ -12,13 +12,9 @@ This version is not hosted online. After downloading or cloning the repository, 
 
 ## 快速使用 / Quick Start
 
-中文：
-
 1. 打开 `02_web_app/index.html`，或解压 `03_delivery/chinese-stroke-lookup-mvp.zip` 后打开包内的 `index.html`。
 2. 在输入框中输入中文字符，例如：`你好吗？`
 3. 查看单字笔画排序、字段总笔画、未收录提示和忽略字符统计。
-
-English:
 
 1. Open `02_web_app/index.html`, or unzip `03_delivery/chinese-stroke-lookup-mvp.zip` and open the included `index.html`.
 2. Enter Chinese characters, for example: `你好吗？`
@@ -93,14 +89,11 @@ The original PDF is not committed to this public GitHub repository because of fi
   chinese-stroke-lookup-mvp.zip
 ```
 
-中文说明：
 
 - `00_项目启动/`：产品 PRD、项目执行计划，以及对应 PDF 版本。
 - `01_数据处理/`：源 PDF 探测、坐标抽取、标准化、校验脚本和审计文件。
 - `02_web_app/`：可直接双击打开的本地网页 MVP。
 - `03_delivery/`：可分发给朋友的离线使用包。
-
-English notes:
 
 - `00_项目启动/`: product PRD, execution protocol, and PDF versions.
 - `01_数据处理/`: source probing, coordinate extraction, normalization, validation scripts, and audit files.
