@@ -52,13 +52,9 @@ No server, installation, CDN, or network connection is required.
 
 ## 数据来源 / Data Source
 
-中文：
-
 本项目的唯一规范来源是本地 PDF 文件《通用规范汉字笔顺规范》。项目通过本地脚本从 PDF 文本层和坐标信息中抽取、标准化并校验笔画数据，最终生成本地知识库。
 
 出于文件体积和公开再分发风险考虑，原始 PDF 不提交到 GitHub 仓库。仓库中保留了数据处理脚本、审计记录、标准化结果和运行时最小数据文件，便于追溯数据生成过程。
-
-English:
 
 The sole normative source for this project is the local PDF document titled `通用规范汉字笔顺规范`. Local scripts extract, normalize, and validate stroke-count records from the PDF text layer and coordinate data, then generate a local knowledge base.
 
